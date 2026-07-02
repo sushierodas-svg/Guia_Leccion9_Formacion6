@@ -1,0 +1,931 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guía Interactiva Escolaris: Formación Ciudadana 6°</title>
+    <!-- Tailwind CSS para el diseño responsivo -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Iconos FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        escolaris: {
+                            orange: '#db6015',
+                            yellow: '#f7be00',
+                            blueDark: '#244b5a',
+                            redBrick: '#993921',
+                            blueLight: '#f0f8ff',
+                            slateBg: '#f8fafc'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Segoe UI', 'Tahoma', 'Geneva', 'Verdana', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Estilos personalizados para animaciones fluidas y transiciones */
+        .slide {
+            display: none;
+            animation: fadeIn 0.4s ease-in-out forwards;
+        }
+        .slide.active {
+            display: flex;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        /* Custom scrollbar para contenedores internos si es necesario */
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 6px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: #f0f8ff;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background-color: #244b5a;
+            border-radius: 20px;
+        }
+    </style>
+</head>
+<body class="bg-escolaris-slateBg min-h-screen flex items-center justify-center p-2 sm:p-4 select-none">
+
+    <!-- CONTENEDOR PRINCIPAL DE LA GUÍA (Efecto Libro/Iframe) -->
+    <div class="relative w-full max-w-5xl bg-white rounded-3xl shadow-2xl border-4 border-escolaris-blueDark overflow-hidden flex flex-col justify-between min-h-[580px] sm:min-h-[640px]">
+        
+        <!-- CABECERA INSTITUCIONAL -->
+        <header class="bg-escolaris-blueDark text-white px-6 py-3 flex justify-between items-center z-10">
+            <div class="flex items-center space-x-3">
+                <div class="bg-escolaris-orange text-white p-1.5 rounded-lg font-bold text-xs uppercase tracking-wider shadow">
+                    Escolaris
+                </div>
+                <div>
+                    <h1 class="text-xs sm:text-sm font-bold tracking-wide">Formación Ciudadana — 6° Primaria</h1>
+                    <p class="text-[10px] sm:text-xs text-escolaris-yellow font-semibold">Lección 9: La Violencia y la Convivencia Pacífica</p>
+                </div>
+            </div>
+            <!-- Indicador de página interactiva -->
+            <div class="bg-[#1b3a46] px-3 py-1 rounded-full text-xs font-bold flex items-center gap-1.5">
+                <i class="fa-solid fa-book-open text-escolaris-yellow"></i>
+                <span id="slide-indicator">1 / 12</span>
+            </div>
+        </header>
+
+        <!-- BARRA DE PROGRESO DE LA SESIÓN -->
+        <div class="w-full bg-gray-200 h-2">
+            <div id="progress-bar" class="bg-escolaris-orange h-2 transition-all duration-300" style="width: 8.33%;"></div>
+        </div>
+
+        <!-- ÁREA CENTRAL DE CONTENIDO (DIAPOSITIVAS) -->
+        <main class="flex-grow p-4 sm:p-6 overflow-y-auto flex items-center justify-center bg-gradient-to-b from-escolaris-blueLight to-white relative custom-scrollbar max-h-[calc(100vh-120px)]">
+
+            <!-- ================= DIAPOSITIVA 1: PORTADA ================= -->
+            <section id="slide-1" class="slide active flex-col items-center justify-center text-center max-w-3xl mx-auto space-y-4">
+                <div class="animate-bounce bg-escolaris-orange text-white p-4 rounded-full shadow-lg inline-block">
+                    <i class="fa-solid fa-people-group text-4xl"></i>
+                </div>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-escolaris-blueDark leading-tight">
+                    ¿Cómo Construimos la Paz?
+                </h2>
+                <p class="text-lg sm:text-xl font-medium text-escolaris-redBrick">
+                    Comprendiendo y previniendo la violencia en nuestra comunidad escolar
+                </p>
+                <div class="border-t-2 border-dashed border-gray-300 w-32 my-2"></div>
+                <p class="text-sm text-gray-600 max-w-lg">
+                    ¡Hola! Bienvenidos a tu aula online de Escolaris. Hoy aprenderemos a reconocer qué es la violencia, identificar sus formas y descubrir el superpoder del diálogo para convivir felices.
+                </p>
+                <div class="bg-white px-4 py-2.5 rounded-2xl border border-escolaris-yellow/50 shadow-sm inline-flex items-center gap-2">
+                    <span class="inline-block w-2.5 h-2.5 rounded-full bg-green-500 animate-pulse"></span>
+                    <span class="text-xs font-bold text-escolaris-blueDark">¡Guía Interactiva Activa! Haz clic en la flecha de la derecha para comenzar</span>
+                </div>
+            </section>
+
+            <!-- ================= DIAPOSITIVA 2: OBJETIVOS ================= -->
+            <section id="slide-2" class="slide flex-col items-center justify-center max-w-3xl mx-auto space-y-6">
+                <div class="text-center">
+                    <span class="text-xs font-bold tracking-wider text-escolaris-orange uppercase bg-orange-100 px-3 py-1 rounded-full">Nuestras Metas</span>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold text-escolaris-blueDark mt-2">Objetivos de Aprendizaje</h2>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 w-full">
+                    <div class="bg-white p-5 rounded-2xl shadow-md border-l-4 border-escolaris-orange flex items-start gap-4 hover:shadow-lg transition">
+                        <div class="bg-orange-100 p-2.5 rounded-xl text-escolaris-orange shrink-0">
+                            <i class="fa-solid fa-magnifying-glass text-xl"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-escolaris-blueDark text-sm sm:text-base">Identificar</h3>
+                            <p class="text-xs sm:text-sm text-gray-600 mt-1">Reconocer qué es la violencia y diferenciarla de un desacuerdo o conflicto natural.</p>
+                        </div>
+                    </div>
+                    <div class="bg-white p-5 rounded-2xl shadow-md border-l-4 border-escolaris-yellow flex items-start gap-4 hover:shadow-lg transition">
+                        <div class="bg-yellow-50 p-2.5 rounded-xl text-escolaris-yellow shrink-0">
+                            <i class="fa-solid fa-comments text-xl"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-escolaris-blueDark text-sm sm:text-base">Resolver</h3>
+                            <p class="text-xs sm:text-sm text-gray-600 mt-1">Descubrir herramientas pacíficas como el diálogo y la empatía escolar.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-escolaris-blueDark/5 p-4 rounded-xl text-center w-full">
+                    <p class="text-xs sm:text-sm text-escolaris-blueDark italic">"La paz no es la ausencia de conflicto, sino la presencia de alternativas creativas para responder a él."</p>
+                </div>
+            </section>
+
+            <!-- ================= DIAPOSITIVA 3: ACTIVACIÓN ================= -->
+            <section id="slide-3" class="slide flex-col items-center justify-center max-w-3xl mx-auto space-y-4">
+                <div class="text-center">
+                    <span class="text-xs font-bold tracking-wider text-escolaris-redBrick uppercase bg-red-100 px-3 py-1 rounded-full">Antes de empezar...</span>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold text-escolaris-blueDark mt-2">¿Qué sientes tú?</h2>
+                    <p class="text-sm text-gray-600 mt-1">Haz clic en cada situación para reflexionar sobre ella:</p>
+                </div>
+                
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 w-full mt-2">
+                    <!-- Tarjeta 1 -->
+                    <div onclick="toggleActivacion(1)" class="cursor-pointer bg-white p-4 rounded-2xl shadow border-2 border-transparent hover:border-escolaris-yellow transition text-center group">
+                        <div class="text-3xl mb-2 group-hover:scale-110 transition duration-200">🤝</div>
+                        <h3 class="font-bold text-sm text-escolaris-blueDark">Desacuerdo en un juego</h3>
+                        <p id="act-text-1" class="text-xs text-gray-500 mt-2 bg-slate-50 p-2 rounded-lg hidden">¡Es normal! Todos pensamos diferente. Se soluciona dialogando y acordando reglas claras.</p>
+                        <p id="act-prompt-1" class="text-xs font-semibold text-escolaris-orange mt-2">¿Es malo? Ver respuesta...</p>
+                    </div>
+                    <!-- Tarjeta 2 -->
+                    <div onclick="toggleActivacion(2)" class="cursor-pointer bg-white p-4 rounded-2xl shadow border-2 border-transparent hover:border-escolaris-yellow transition text-center group">
+                        <div class="text-3xl mb-2 group-hover:scale-110 transition duration-200">😤</div>
+                        <h3 class="font-bold text-sm text-escolaris-blueDark">Gritos e Insultos</h3>
+                        <p id="act-text-2" class="text-xs text-gray-500 mt-2 bg-slate-50 p-2 rounded-lg hidden">¡Cuidado! El lenguaje hostil lastima las emociones de los demás. Esto ya cruza el límite.</p>
+                        <p id="act-prompt-2" class="text-xs font-semibold text-escolaris-orange mt-2">¿Es violencia? Ver respuesta...</p>
+                    </div>
+                    <!-- Tarjeta 3 -->
+                    <div onclick="toggleActivacion(3)" class="cursor-pointer bg-white p-4 rounded-2xl shadow border-2 border-transparent hover:border-escolaris-yellow transition text-center group">
+                        <div class="text-3xl mb-2 group-hover:scale-110 transition duration-200">👥</div>
+                        <h3 class="font-bold text-sm text-escolaris-blueDark">Excluir a alguien</h3>
+                        <p id="act-text-3" class="text-xs text-gray-500 mt-2 bg-slate-50 p-2 rounded-lg hidden">Dejar de lado a un compañero a propósito genera aislamiento y duele igual que un golpe.</p>
+                        <p id="act-prompt-3" class="text-xs font-semibold text-escolaris-orange mt-2">¿Qué opinas? Ver respuesta...</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ================= DIAPOSITIVA 4: PALABRAS CLAVE ================= -->
+            <section id="slide-4" class="slide flex-col items-center justify-center max-w-3xl mx-auto space-y-4">
+                <div class="text-center">
+                    <span class="text-xs font-bold tracking-wider text-escolaris-orange uppercase bg-orange-100 px-3 py-1 rounded-full">Glosario de Paz</span>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold text-escolaris-blueDark mt-2">Palabras Clave de la Lección</h2>
+                    <p class="text-sm text-gray-600">Haz clic en cada tarjeta para descubrir su definición pedagógica:</p>
+                </div>
+                
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 w-full mt-2">
+                    <!-- Palabra 1 -->
+                    <div onclick="revealKeyword(1)" class="cursor-pointer bg-white p-5 rounded-2xl shadow-md border-2 border-escolaris-orange/20 hover:border-escolaris-orange transition text-center">
+                        <div class="w-10 h-10 bg-orange-100 rounded-full flex items-center justify-center mx-auto mb-3">
+                            <i class="fa-solid fa-hand-fist text-escolaris-orange"></i>
+                        </div>
+                        <h3 class="font-bold text-escolaris-blueDark text-lg">Violencia</h3>
+                        <div id="key-def-1" class="hidden mt-3 text-xs text-gray-600 bg-orange-50/50 p-2 rounded-lg">
+                            Es el uso intencional de la fuerza o el poder con el objetivo de dañar física, verbal o emocionalmente a otra persona.
+                        </div>
+                        <div id="key-hint-1" class="text-xs font-bold text-escolaris-orange mt-2">Ver definición <i class="fa-solid fa-chevron-down text-[10px]"></i></div>
+                    </div>
+                    <!-- Palabra 2 -->
+                    <div onclick="revealKeyword(2)" class="cursor-pointer bg-white p-5 rounded-2xl shadow-md border-2 border-escolaris-yellow/20 hover:border-escolaris-yellow transition text-center">
+                        <div class="w-10 h-10 bg-yellow-100 rounded-full flex items-center justify-center mx-auto mb-3">
+                            <i class="fa-solid fa-scale-unbalanced text-escolaris-yellow"></i>
+                        </div>
+                        <h3 class="font-bold text-escolaris-blueDark text-lg">Conflicto</h3>
+                        <div id="key-def-2" class="hidden mt-3 text-xs text-gray-600 bg-yellow-50/50 p-2 rounded-lg">
+                            Es una situación de desacuerdo natural entre personas. No es violencia en sí mismo y puede resolverse dialogando.
+                        </div>
+                        <div id="key-hint-2" class="text-xs font-bold text-escolaris-yellow mt-2">Ver definición <i class="fa-solid fa-chevron-down text-[10px]"></i></div>
+                    </div>
+                    <!-- Palabra 3 -->
+                    <div onclick="revealKeyword(3)" class="cursor-pointer bg-white p-5 rounded-2xl shadow-md border-2 border-escolaris-blueDark/20 hover:border-escolaris-blueDark transition text-center">
+                        <div class="w-10 h-10 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-3">
+                            <i class="fa-solid fa-hands-holding-child text-escolaris-blueDark"></i>
+                        </div>
+                        <h3 class="font-bold text-escolaris-blueDark text-lg">Empatía</h3>
+                        <div id="key-def-3" class="hidden mt-3 text-xs text-gray-600 bg-blue-50/50 p-2 rounded-lg">
+                            La capacidad de ponerse en los zapatos de la otra persona, comprender sus emociones y buscar que se sienta bien.
+                        </div>
+                        <div id="key-hint-3" class="text-xs font-bold text-escolaris-blueDark mt-2">Ver definición <i class="fa-solid fa-chevron-down text-[10px]"></i></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ================= DIAPOSITIVA 5: CONTENIDO PRINCIPAL ================= -->
+            <section id="slide-5" class="slide flex-col items-center justify-center max-w-4xl mx-auto space-y-4">
+                <div class="text-center">
+                    <span class="text-xs font-bold tracking-wider text-escolaris-orange uppercase bg-orange-100 px-3 py-1 rounded-full">Conceptos Clave</span>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold text-escolaris-blueDark mt-2">Los 3 Tipos Principales de Violencia</h2>
+                    <p class="text-sm text-gray-600">Es vital aprender a identificarlos en el entorno escolar u online para ponerles fin.</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 w-full mt-2">
+                    <div class="bg-white p-4 rounded-2xl shadow border-b-4 border-escolaris-redBrick">
+                        <div class="flex items-center gap-2 mb-2">
+                            <span class="text-xl">👊</span>
+                            <h3 class="font-bold text-escolaris-blueDark">Violencia Física</h3>
+                        </div>
+                        <p class="text-xs text-gray-600 leading-relaxed">
+                            Cualquier action intencional que cause daño en el cuerpo (empujones, golpes, zancadillas). Ningún juego debe doler físicamente.
+                        </p>
+                    </div>
+                    <div class="bg-white p-4 rounded-2xl shadow border-b-4 border-escolaris-orange">
+                        <div class="flex items-center gap-2 mb-2">
+                            <span class="text-xl">🗣️</span>
+                            <h3 class="font-bold text-escolaris-blueDark">Violencia Verbal</h3>
+                        </div>
+                        <p class="text-xs text-gray-600 leading-relaxed">
+                            Palabras hirientes que buscan humillar o asustar (insultos, apodos ofensivos, burlas constantes, amenazas).
+                        </p>
+                    </div>
+                    <div class="bg-white p-4 rounded-2xl shadow border-b-4 border-escolaris-yellow">
+                        <div class="flex items-center gap-2 mb-2">
+                            <span class="text-xl">💔</span>
+                            <h3 class="font-bold text-escolaris-blueDark">Violencia Psicológica</h3>
+                        </div>
+                        <p class="text-xs text-gray-600 leading-relaxed">
+                            Acciones que dañan las emociones o la reputación (excluir de grupos deliberadamente, difundir rumores falsos por internet).
+                        </p>
+                    </div>
+                </div>
+                <div class="bg-escolaris-orange/10 p-3 rounded-xl border border-escolaris-orange/30 text-center w-full">
+                    <p class="text-xs font-semibold text-escolaris-blueDark">
+                        <i class="fa-solid fa-circle-exclamation text-escolaris-orange mr-1"></i> Recuerda: En el entorno digital (Cyberbullying), estas conductas también constituyen violencia y causan mucho sufrimiento.
+                    </p>
+                </div>
+            </section>
+
+            <!-- ================= DIAPOSITIVA 6: EXPLORACIÓN VISUAL (REDISEÑO RESPONSIVO) ================= -->
+            <section id="slide-6" class="slide flex-col items-center justify-center max-w-3xl mx-auto space-y-3 w-full">
+                <div class="text-center">
+                    <span class="text-[10px] sm:text-xs font-bold tracking-wider text-escolaris-orange uppercase bg-orange-100 px-3 py-1 rounded-full">Exploración Visual Interactiva</span>
+                    <h2 class="text-xl sm:text-2xl font-extrabold text-escolaris-blueDark mt-1">Escenario del Recreo Escolar</h2>
+                    <p class="text-[11px] sm:text-xs text-gray-600">Toca cada lupa numerada para investigar qué pasa en la escuela:</p>
+                </div>
+
+                <!-- Mapa del Recreo Escolar optimizado -->
+                <div class="relative w-full max-w-lg bg-emerald-50 rounded-2xl border-2 border-dashed border-emerald-300 p-3 min-h-[170px] sm:min-h-[200px] flex items-center justify-center shadow-inner overflow-hidden my-1">
+                    <!-- Mapa simulado con elementos estilizados -->
+                    <div class="absolute inset-0 opacity-15 bg-[radial-gradient(#10b981_1px,transparent_1px)] [background-size:16px_16px]"></div>
+                    
+                    <div class="grid grid-cols-3 gap-3 sm:gap-4 w-full relative z-10 text-center px-2">
+                        <div class="bg-white p-2 rounded-xl shadow-sm border border-emerald-100 flex flex-col items-center justify-center">
+                            <div class="text-lg sm:text-xl mb-0.5">⚽</div>
+                            <span class="text-[9px] sm:text-[10px] font-bold text-gray-700">Cancha</span>
+                        </div>
+                        <div class="bg-white p-2 rounded-xl shadow-sm border border-emerald-100 flex flex-col items-center justify-center">
+                            <div class="text-lg sm:text-xl mb-0.5">🌳</div>
+                            <span class="text-[9px] sm:text-[10px] font-bold text-gray-700">Bancas</span>
+                        </div>
+                        <div class="bg-white p-2 rounded-xl shadow-sm border border-emerald-100 flex flex-col items-center justify-center">
+                            <div class="text-lg sm:text-xl mb-0.5">🏫</div>
+                            <span class="text-[9px] sm:text-[10px] font-bold text-gray-700">Aula</span>
+                        </div>
+                    </div>
+
+                    <!-- Botones interactivos (Lupas de exploración con números) -->
+                    <button onclick="exploreSpot(1)" class="absolute top-[30%] left-[18%] w-8 h-8 sm:w-10 sm:h-10 bg-escolaris-orange hover:bg-escolaris-redBrick text-white rounded-full flex items-center justify-center font-bold shadow-lg transform hover:scale-110 active:scale-95 transition focus:outline-none z-20" aria-label="Explorar zona 1">
+                        <span class="text-xs sm:text-sm">1</span>
+                    </button>
+                    <button onclick="exploreSpot(2)" class="absolute top-[60%] left-[50%] w-8 h-8 sm:w-10 sm:h-10 bg-escolaris-yellow hover:bg-escolaris-orange text-white rounded-full flex items-center justify-center font-bold shadow-lg transform hover:scale-110 active:scale-95 transition focus:outline-none z-20" aria-label="Explorar zona 2">
+                        <span class="text-xs sm:text-sm">2</span>
+                    </button>
+                    <button onclick="exploreSpot(3)" class="absolute top-[25%] left-[82%] w-8 h-8 sm:w-10 sm:h-10 bg-escolaris-blueDark hover:bg-escolaris-orange text-white rounded-full flex items-center justify-center font-bold shadow-lg transform hover:scale-110 active:scale-95 transition focus:outline-none z-20" aria-label="Explorar zona 3">
+                        <span class="text-xs sm:text-sm">3</span>
+                    </button>
+                </div>
+
+                <!-- Caja de descripción dinámica compacta -->
+                <div id="explore-feedback-box" class="w-full max-w-lg bg-white p-2.5 sm:p-3 rounded-xl border border-escolaris-blueDark/10 text-center min-h-[50px] sm:min-h-[60px] flex items-center justify-center">
+                    <p class="text-xs font-semibold text-escolaris-blueDark animate-pulse">
+                        <i class="fa-solid fa-hand-pointer mr-1 text-escolaris-orange"></i> Selecciona la lupa 1, 2 o 3 en el escenario para ver qué ocurre.
+                    </p>
+                </div>
+            </section>
+
+            <!-- ================= DIAPOSITIVA 7: ACTIVIDAD DE COMPRENSIÓN ================= -->
+            <section id="slide-7" class="slide flex-col items-center justify-center max-w-3xl mx-auto space-y-4">
+                <div class="text-center">
+                    <span class="text-xs font-bold tracking-wider text-escolaris-orange uppercase bg-orange-100 px-3 py-1 rounded-full">Actividad Práctica</span>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold text-escolaris-blueDark mt-2">Identifica el Tipo de Conducta</h2>
+                    <p class="text-xs sm:text-sm text-gray-600">Lee con atención el caso y selecciona la categoría correcta:</p>
+                </div>
+
+                <div class="bg-white p-4 rounded-2xl shadow-md border-l-4 border-escolaris-orange w-full">
+                    <p class="text-sm font-bold text-escolaris-blueDark">El Caso de Pedro:</p>
+                    <p class="text-xs sm:text-sm text-gray-600 mt-1">
+                        "Durante el almuerzo digital de la escuela, un grupo de estudiantes decide silenciar el micrófono de Pedro de manera repetida y expulsarlo de la sala de estudio virtual solo para burlarse."
+                    </p>
+                </div>
+
+                <!-- Opciones interactivas -->
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 w-full">
+                    <button onclick="checkComprehension('fisica', this)" class="comp-btn py-3 px-4 bg-white border-2 border-gray-200 hover:border-escolaris-orange rounded-xl font-semibold text-xs text-escolaris-blueDark text-left flex items-center gap-3 transition">
+                        <span class="bg-orange-100 p-2 rounded-lg text-escolaris-orange font-bold text-center w-8">A</span>
+                        Violencia Física
+                    </button>
+                    <button onclick="checkComprehension('cyber', this)" class="comp-btn py-3 px-4 bg-white border-2 border-gray-200 hover:border-escolaris-orange rounded-xl font-semibold text-xs text-escolaris-blueDark text-left flex items-center gap-3 transition">
+                        <span class="bg-orange-100 p-2 rounded-lg text-escolaris-orange font-bold text-center w-8">B</span>
+                        Ciberviolencia / Exclusión
+                    </button>
+                    <button onclick="checkComprehension('conflicto', this)" class="comp-btn py-3 px-4 bg-white border-2 border-gray-200 hover:border-escolaris-orange rounded-xl font-semibold text-xs text-escolaris-blueDark text-left flex items-center gap-3 transition">
+                        <span class="bg-orange-100 p-2 rounded-lg text-escolaris-orange font-bold text-center w-8">C</span>
+                        Un simple conflicto de opinión
+                    </button>
+                </div>
+
+                <!-- Caja de retroalimentación inmediata -->
+                <div id="comp-feedback" class="w-full rounded-xl p-3 text-xs sm:text-sm text-center font-bold hidden"></div>
+            </section>
+
+            <!-- ================= DIAPOSITIVA 8: JUEGO EDUCATIVO ================= -->
+            <section id="slide-8" class="slide flex-col items-center justify-center max-w-4xl mx-auto space-y-4">
+                <div class="text-center">
+                    <span class="text-xs font-bold tracking-wider text-escolaris-orange uppercase bg-orange-100 px-3 py-1 rounded-full">Mini-Juego Didáctico</span>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold text-escolaris-blueDark mt-2">El Semáforo de la Convivencia</h2>
+                    <p class="text-xs text-gray-600">Paso 1: Selecciona una acción de la fila superior. Paso 2: Elige la luz correcta del semáforo.</p>
+                </div>
+
+                <!-- Tarjetas de Acciones (Botones clicables de opción única) -->
+                <div class="flex flex-wrap justify-center gap-2 w-full">
+                    <button onclick="selectGameItem('gritar', this)" class="game-item-btn bg-white hover:bg-slate-50 text-escolaris-blueDark border-2 border-gray-200 px-3 py-2 rounded-xl text-xs font-bold shadow-sm transition">
+                        🗣️ Gritar si me enojo
+                    </button>
+                    <button onclick="selectGameItem('dialogar', this)" class="game-item-btn bg-white hover:bg-slate-50 text-escolaris-blueDark border-2 border-gray-200 px-3 py-2 rounded-xl text-xs font-bold shadow-sm transition">
+                        💬 Conversar con respeto
+                    </button>
+                    <button onclick="selectGameItem('insultar', this)" class="game-item-btn bg-white hover:bg-slate-50 text-escolaris-blueDark border-2 border-gray-200 px-3 py-2 rounded-xl text-xs font-bold shadow-sm transition">
+                        😢 Poner apodos hirientes
+                    </button>
+                    <button onclick="selectGameItem('empatia', this)" class="game-item-btn bg-white hover:bg-slate-50 text-escolaris-blueDark border-2 border-gray-200 px-3 py-2 rounded-xl text-xs font-bold shadow-sm transition">
+                        🤝 Escuchar activamente
+                    </button>
+                </div>
+
+                <!-- Botones del Semáforo -->
+                <div class="grid grid-cols-3 gap-3 w-full max-w-md mt-2">
+                    <button onclick="classifyItem('rojo')" class="bg-red-500 hover:bg-red-600 active:bg-red-700 text-white font-bold py-3 px-4 rounded-xl shadow-md flex flex-col items-center justify-center gap-1 transition">
+                        <span class="text-xl">🔴</span>
+                        <span class="text-xs">Rojo (Violencia)</span>
+                    </button>
+                    <button onclick="classifyItem('amarillo')" class="bg-yellow-500 hover:bg-yellow-600 active:bg-yellow-700 text-white font-bold py-3 px-4 rounded-xl shadow-md flex flex-col items-center justify-center gap-1 transition">
+                        <span class="text-xl">🟡</span>
+                        <span class="text-xs">Amarillo (Alerta)</span>
+                    </button>
+                    <button onclick="classifyItem('verde')" class="bg-emerald-500 hover:bg-emerald-600 active:bg-emerald-700 text-white font-bold py-3 px-4 rounded-xl shadow-md flex flex-col items-center justify-center gap-1 transition">
+                        <span class="text-xl">🟢</span>
+                        <span class="text-xs">Verde (Paz)</span>
+                    </button>
+                </div>
+
+                <!-- Retroalimentación interactiva del juego -->
+                <div id="game-feedback" class="w-full bg-white p-3 rounded-xl border border-dashed border-gray-300 text-center min-h-[50px] flex items-center justify-center">
+                    <p class="text-xs font-semibold text-gray-600">¡Selecciona un cartel de arriba para comenzar a clasificarlo!</p>
+                </div>
+            </section>
+
+            <!-- ================= DIAPOSITIVA 9: APLICACIÓN PRÁCTICA ================= -->
+            <section id="slide-9" class="slide flex-col items-center justify-center max-w-3xl mx-auto space-y-4">
+                <div class="text-center">
+                    <span class="text-xs font-bold tracking-wider text-escolaris-orange uppercase bg-orange-100 px-3 py-1 rounded-full">Resolución de Retos Cotidianos</span>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold text-escolaris-blueDark mt-2">¿Cómo ser un Constructor de Paz?</h2>
+                    <p class="text-xs sm:text-sm text-gray-600">Ante una situación de conflicto en clases presenciales u online, ¿qué debes hacer?</p>
+                </div>
+
+                <div class="bg-escolaris-blueDark text-white p-4 rounded-2xl shadow-lg w-full">
+                    <p class="text-xs font-bold uppercase tracking-widest text-escolaris-yellow">El Reto de Lucía:</p>
+                    <p class="text-sm mt-1">
+                        "Estás en un chat de trabajo grupal del Colegio Escolaris y notas que algunos compañeros empiezan a enviarle memes ofensivos a Lucía porque se equivocó en una respuesta."
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-3 w-full">
+                    <button onclick="solveScenario('A')" class="scenario-btn p-3 bg-white border-2 border-gray-200 hover:border-escolaris-orange rounded-xl text-left text-xs sm:text-sm transition">
+                        <span class="font-bold text-escolaris-orange block mb-1">Opción A: El Espectador Pasivo</span>
+                        No digo nada para no tener problemas, pero sigo viendo cómo la molestan.
+                    </button>
+                    <button onclick="solveScenario('B')" class="scenario-btn p-3 bg-white border-2 border-gray-200 hover:border-escolaris-orange rounded-xl text-left text-xs sm:text-sm transition">
+                        <span class="font-bold text-escolaris-orange block mb-1">Opción B: El Defensor Activo</span>
+                        Escribo con respeto pidiendo parar las burlas e informo al tutor para mediar de forma constructiva.
+                    </button>
+                </div>
+
+                <div id="scenario-feedback" class="w-full bg-slate-50 p-3 rounded-xl border border-gray-200 text-center min-h-[50px] flex items-center justify-center text-xs sm:text-sm font-semibold text-gray-700">
+                    Selecciona una opción para guiar a tu compañero y ver los resultados del aprendizaje.
+                </div>
+            </section>
+
+            <!-- ================= DIAPOSITIVA 10: REPASO FINAL ================= -->
+            <section id="slide-10" class="slide flex-col items-center justify-center max-w-3xl mx-auto space-y-4">
+                <div class="text-center">
+                    <span class="text-xs font-bold tracking-wider text-escolaris-orange uppercase bg-orange-100 px-3 py-1 rounded-full">Verifica tus Conocimientos</span>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold text-escolaris-blueDark mt-2">Repaso Final Veloz</h2>
+                    <p class="text-xs sm:text-sm text-gray-600">Demuestra que eres un experto en resolución pacífica de conflictos respondiendo las preguntas:</p>
+                </div>
+
+                <!-- CUESTIONARIO INTERACTIVO (Multi-paso) -->
+                <div class="bg-white p-5 rounded-2xl shadow-md border-2 border-escolaris-blueDark/10 w-full relative">
+                    <!-- Pregunta 1 -->
+                    <div id="quiz-q1" class="quiz-step space-y-3">
+                        <p class="text-xs font-bold text-escolaris-orange">Pregunta 1 de 3:</p>
+                        <h3 class="text-sm sm:text-base font-bold text-escolaris-blueDark">¿Cuál es la principal diferencia entre un conflicto y la violencia?</h3>
+                        <div class="space-y-2">
+                            <button onclick="answerQuiz(1, 'A', this)" class="quiz-opt-btn w-full p-2.5 text-xs sm:text-sm text-left bg-slate-50 hover:bg-orange-50 rounded-lg border border-gray-200 transition">El conflicto es natural y se puede resolver con diálogo; la violencia busca causar daño intencionado.</button>
+                            <button onclick="answerQuiz(1, 'B', this)" class="quiz-opt-btn w-full p-2.5 text-xs sm:text-sm text-left bg-slate-50 hover:bg-orange-50 rounded-lg border border-gray-200 transition">Son exactamente lo mismo con diferente nombre escolar.</button>
+                        </div>
+                    </div>
+
+                    <!-- Pregunta 2 (Oculta por defecto) -->
+                    <div id="quiz-q2" class="quiz-step space-y-3 hidden">
+                        <p class="text-xs font-bold text-escolaris-orange">Pregunta 2 de 3:</p>
+                        <h3 class="text-sm sm:text-base font-bold text-escolaris-blueDark">¿Qué tipo de violencia representa inventar chismes falsos de un compañero en redes sociales?</h3>
+                        <div class="space-y-2">
+                            <button onclick="answerQuiz(2, 'A', this)" class="quiz-opt-btn w-full p-2.5 text-xs sm:text-sm text-left bg-slate-50 hover:bg-orange-50 rounded-lg border border-gray-200 transition">Es violencia física ya que afecta el cuerpo del estudiante.</button>
+                            <button onclick="answerQuiz(2, 'B', this)" class="quiz-opt-btn w-full p-2.5 text-xs sm:text-sm text-left bg-slate-50 hover:bg-orange-50 rounded-lg border border-gray-200 transition">Es violencia psicológica y digital, dañando su reputación y bienestar.</button>
+                        </div>
+                    </div>
+
+                    <!-- Pregunta 3 (Oculta por defecto) -->
+                    <div id="quiz-q3" class="quiz-step space-y-3 hidden">
+                        <p class="text-xs font-bold text-escolaris-orange">Pregunta 3 de 3:</p>
+                        <h3 class="text-sm sm:text-base font-bold text-escolaris-blueDark">¿Cuál es la mejor herramienta de convivencia para resolver diferencias?</h3>
+                        <div class="space-y-2">
+                            <button onclick="answerQuiz(3, 'A', this)" class="quiz-opt-btn w-full p-2.5 text-xs sm:text-sm text-left bg-slate-50 hover:bg-orange-50 rounded-lg border border-gray-200 transition">Evitar hablar con el grupo por completo para siempre.</button>
+                            <button onclick="answerQuiz(3, 'B', this)" class="quiz-opt-btn w-full p-2.5 text-xs sm:text-sm text-left bg-slate-50 hover:bg-orange-50 rounded-lg border border-gray-200 transition">El diálogo asertivo y la mediación de un maestro/tutor.</button>
+                        </div>
+                    </div>
+
+                    <!-- Resultados Finales de Cuestionario -->
+                    <div id="quiz-results" class="quiz-step text-center space-y-4 hidden">
+                        <div class="text-4xl text-escolaris-yellow font-extrabold animate-bounce">🏆</div>
+                        <h3 class="text-lg font-bold text-escolaris-blueDark">¡Cuestionario Completado!</h3>
+                        <p id="quiz-score-text" class="text-sm text-gray-600 font-semibold"></p>
+                        <button onclick="resetQuiz()" class="bg-escolaris-orange hover:bg-escolaris-redBrick text-white font-bold py-2 px-6 rounded-xl text-xs transition">
+                            <i class="fa-solid fa-arrow-rotate-left mr-1"></i> Intentar de nuevo
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Mensaje de retroalimentación de respuestas individuales -->
+                <div id="quiz-feedback" class="text-center text-xs font-bold min-h-[20px]"></div>
+            </section>
+
+            <!-- ================= DIAPOSITIVA 11: METACOGNICIÓN ================= -->
+            <section id="slide-11" class="slide flex-col items-center justify-center max-w-3xl mx-auto space-y-4">
+                <div class="text-center">
+                    <span class="text-xs font-bold tracking-wider text-escolaris-orange uppercase bg-orange-100 px-3 py-1 rounded-full">Reflexiona y Crece</span>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold text-escolaris-blueDark mt-2">¿Qué aprendí hoy en Escolaris?</h2>
+                    <p class="text-xs sm:text-sm text-gray-600">Completa tu diario de paz haciendo clic en cada una de las interrogantes:</p>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 w-full mt-2">
+                    <div onclick="toggleReflection(1)" class="cursor-pointer bg-white p-4 rounded-xl shadow border border-slate-200 hover:border-escolaris-orange transition flex items-start gap-3">
+                        <div class="bg-orange-100 text-escolaris-orange p-2 rounded-xl shrink-0">
+                            <i class="fa-solid fa-lightbulb"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-escolaris-blueDark text-xs sm:text-sm">¿Qué fue lo que más me impactó hoy?</h3>
+                            <p id="ref-text-1" class="text-xs text-gray-500 mt-2 hidden bg-slate-50 p-2 rounded-lg">Entender que excluir a un compañero online de manera intencional también es una forma grave de violencia emocional.</p>
+                        </div>
+                    </div>
+                    <div onclick="toggleReflection(2)" class="cursor-pointer bg-white p-4 rounded-xl shadow border border-slate-200 hover:border-escolaris-orange transition flex items-start gap-3">
+                        <div class="bg-yellow-100 text-escolaris-yellow p-2 rounded-xl shrink-0">
+                            <i class="fa-solid fa-heart"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-escolaris-blueDark text-xs sm:text-sm">¿Cómo aplicaré la empatía en clases?</h3>
+                            <p id="ref-text-2" class="text-xs text-gray-500 mt-2 hidden bg-slate-50 p-2 rounded-lg">Escuchando con respeto todas las ideas en los foros de debate y dando la bienvenida a los nuevos estudiantes de la comunidad virtual.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ================= DIAPOSITIVA 12: CIERRE Y RECONOCIMIENTO ================= -->
+            <section id="slide-12" class="slide flex-col items-center justify-center text-center max-w-3xl mx-auto space-y-6">
+                <div class="relative">
+                    <div class="absolute -inset-1 rounded-full bg-gradient-to-r from-escolaris-orange to-escolaris-yellow blur opacity-75 animate-pulse"></div>
+                    <div class="relative bg-white p-4 rounded-full shadow-lg inline-block">
+                        <span class="text-5xl">🎖️</span>
+                    </div>
+                </div>
+                
+                <div class="space-y-2">
+                    <h2 class="text-3xl font-extrabold text-escolaris-blueDark">¡Eres un Guardián de la Paz!</h2>
+                    <p class="text-base font-semibold text-escolaris-orange">Has completado con éxito la lección 9: La Violencia</p>
+                    <p class="text-xs text-gray-500 max-w-md mx-auto">
+                        Ahora cuentas con herramientas valiosas para identificar la violencia, actuar activamente con empatía y promover ambientes educativos pacíficos en internet y en la vida real.
+                    </p>
+                </div>
+
+                <!-- Diploma personalizado (Elemento interactivo adicional de alto engagement) -->
+                <div class="bg-escolaris-blueLight border-2 border-dashed border-escolaris-orange p-4 rounded-2xl w-full max-w-md mx-auto">
+                    <p class="text-[10px] uppercase tracking-wider font-extrabold text-escolaris-blueDark">Certificado Oficial de Participación</p>
+                    <div class="mt-3">
+                        <input id="student-name" type="text" placeholder="Escribe tu nombre para tu medalla..." class="w-full text-center py-2 px-3 rounded-xl border border-gray-300 text-sm focus:outline-none focus:ring-2 focus:ring-escolaris-orange font-bold placeholder-gray-400">
+                    </div>
+                    <div id="diploma-display" class="hidden mt-4 bg-white p-3 rounded-xl shadow-sm border border-escolaris-yellow">
+                        <span class="text-2xl">🎓</span>
+                        <p class="text-xs font-bold text-escolaris-blueDark mt-1">Felicitaciones,</p>
+                        <p id="diploma-name" class="text-base font-extrabold text-escolaris-orange"></p>
+                        <p class="text-[9px] text-gray-500 mt-1">Por haber aprendido a resolver conflictos pacíficamente. ¡Sigue siendo un gran ejemplo en Escolaris!</p>
+                    </div>
+                    <button onclick="generateDiploma()" class="mt-3 bg-escolaris-orange hover:bg-escolaris-redBrick text-white text-xs font-bold py-1.5 px-4 rounded-lg transition shadow">
+                        Obtener Medalla Virtual
+                    </button>
+                </div>
+            </section>
+
+        </main>
+
+        <!-- BOTONES DE NAVEGACIÓN LATERAL EXCLUSIVOS -->
+        <div class="absolute inset-y-0 left-0 flex items-center pl-2 sm:pl-4 pointer-events-none">
+            <button id="prev-btn" onclick="prevSlide()" class="pointer-events-auto w-12 h-12 sm:w-14 sm:h-14 bg-escolaris-orange hover:bg-escolaris-redBrick active:scale-95 text-white rounded-full flex items-center justify-center shadow-lg transition duration-200 disabled:opacity-30 disabled:pointer-events-none focus:outline-none" aria-label="Anterior">
+                <i class="fa-solid fa-chevron-left text-xl sm:text-2xl"></i>
+            </button>
+        </div>
+        
+        <div class="absolute inset-y-0 right-0 flex items-center pr-2 sm:pr-4 pointer-events-none">
+            <button id="next-btn" onclick="nextSlide()" class="pointer-events-auto w-12 h-12 sm:w-14 sm:h-14 bg-escolaris-orange hover:bg-escolaris-redBrick active:scale-95 text-white rounded-full flex items-center justify-center shadow-lg transition duration-200 disabled:opacity-30 disabled:pointer-events-none focus:outline-none" aria-label="Siguiente">
+                <i class="fa-solid fa-chevron-right text-xl sm:text-2xl font-black"></i>
+            </button>
+        </div>
+
+        <!-- PIE DE PÁGINA (BRANDING) -->
+        <footer class="bg-slate-100 text-center py-2 text-[10px] text-gray-500 font-bold border-t border-gray-200">
+            © 2026 Colegio Escolaris. Todos los derechos reservados. Diseñado para Canvas.
+        </footer>
+    </div>
+
+    <!-- SISTEMA DE LÓGICA E INTERACTIVIDAD DE LA GUÍA -->
+    <script>
+        let currentSlide = 1;
+        const totalSlides = 12;
+
+        function updateSlideDisplay() {
+            // Activar/desactivar slides en el DOM
+            for (let i = 1; i <= totalSlides; i++) {
+                const slide = document.getElementById(`slide-${i}`);
+                if (i === currentSlide) {
+                    slide.classList.add('active');
+                } else {
+                    slide.classList.remove('active');
+                }
+            }
+
+            // Actualizar indicadores visuales superiores
+            document.getElementById('slide-indicator').textContent = `${currentSlide} / ${totalSlides}`;
+            const progressPercentage = (currentSlide / totalSlides) * 100;
+            document.getElementById('progress-bar').style.width = `${progressPercentage}%`;
+
+            // Control de visibilidad de flechas para emular límites del libro digital
+            const prevBtn = document.getElementById('prev-btn');
+            const nextBtn = document.getElementById('next-btn');
+            
+            if (currentSlide === 1) {
+                prevBtn.disabled = true;
+            } else {
+                prevBtn.disabled = false;
+            }
+
+            if (currentSlide === totalSlides) {
+                nextBtn.disabled = true;
+            } else {
+                nextBtn.disabled = false;
+            }
+        }
+
+        function nextSlide() {
+            if (currentSlide < totalSlides) {
+                currentSlide++;
+                updateSlideDisplay();
+            }
+        }
+
+        function prevSlide() {
+            if (currentSlide > 1) {
+                currentSlide--;
+                updateSlideDisplay();
+            }
+        }
+
+        // Permitir que las teclas de flecha del teclado también funcionen de apoyo
+        document.addEventListener('keydown', function(event) {
+            if (event.key === 'ArrowLeft') {
+                prevSlide();
+            } else if (event.key === 'ArrowRight') {
+                nextSlide();
+            }
+        });
+
+        // Soporte básico para pantallas táctiles (deslizar - swipe)
+        let touchstartX = 0;
+        let touchendX = 0;
+        
+        const presentationContainer = document.querySelector('body');
+        presentationContainer.addEventListener('touchstart', e => {
+            touchstartX = e.changedTouches[0].screenX;
+        });
+        
+        presentationContainer.addEventListener('touchend', e => {
+            touchendX = e.changedTouches[0].screenX;
+            handleGesture();
+        });
+        
+        function handleGesture() {
+            if (touchendX < touchstartX - 50) {
+                nextSlide();
+            }
+            if (touchendX > touchstartX + 50) {
+                prevSlide();
+            }
+        }
+
+        // ================= INTERACTIVIDAD DIAPOSITIVA 3 (ACTIVACIÓN) =================
+        function toggleActivacion(id) {
+            const text = document.getElementById(`act-text-${id}`);
+            const prompt = document.getElementById(`act-prompt-${id}`);
+            if (text.classList.contains('hidden')) {
+                text.classList.remove('hidden');
+                prompt.textContent = "Ocultar explicación";
+            } else {
+                text.classList.add('hidden');
+                prompt.textContent = "Ver respuesta...";
+            }
+        }
+
+        // ================= INTERACTIVIDAD DIAPOSITIVA 4 (PALABRAS CLAVE) =================
+        function revealKeyword(id) {
+            const def = document.getElementById(`key-def-${id}`);
+            const hint = document.getElementById(`key-hint-${id}`);
+            if (def.classList.contains('hidden')) {
+                def.classList.remove('hidden');
+                hint.innerHTML = 'Ocultar definición <i class="fa-solid fa-chevron-up text-[10px]"></i>';
+            } else {
+                def.classList.add('hidden');
+                hint.innerHTML = 'Ver definición <i class="fa-solid fa-chevron-down text-[10px]"></i>';
+            }
+        }
+
+        // ================= INTERACTIVIDAD DIAPOSITIVA 6 (EXPLORACIÓN VISUAL) =================
+        function exploreSpot(spotId) {
+            const feedbackBox = document.getElementById('explore-feedback-box');
+            let text = "";
+            let iconClass = "text-escolaris-orange";
+            
+            switch (spotId) {
+                case 1:
+                    text = "🚨 Cancha de Fútbol: Un compañero ha empujado a otro a propósito por fallar un penal. Esto es un acto de **violencia física**. El juego siempre debe enfocarse en la diversión colectiva.";
+                    iconClass = "text-escolaris-redBrick";
+                    break;
+                case 2:
+                    text = "🌱 Zona de Bancas: Dos compañeras debaten de forma respetuosa qué juego realizar juntas. ¡Excelente ejemplo de un **conflicto pacífico resuelto mediante el diálogo**!";
+                    iconClass = "text-emerald-500";
+                    break;
+                case 3:
+                    text = "🚨 Entrada de Aula: Un grupo de estudiantes decide impedirle la entrada al aula virtual a un alumno nuevo, ignorándolo intencionalmente. Esto representa **exclusión o violencia psicológica**.";
+                    iconClass = "text-escolaris-orange";
+                    break;
+            }
+            
+            feedbackBox.innerHTML = `
+                <p class="text-xs sm:text-sm font-semibold text-escolaris-blueDark">
+                    <i class="fa-solid fa-circle-info ${iconClass} mr-2"></i> ${text}
+                </p>
+            `;
+        }
+
+        // ================= INTERACTIVIDAD DIAPOSITIVA 7 (COMPRENSIÓN) =================
+        function checkComprehension(option, btnElement) {
+            const feedback = document.getElementById('comp-feedback');
+            
+            // Limpiar estilos activos de los botones
+            document.querySelectorAll('.comp-btn').forEach(btn => {
+                btn.classList.remove('border-escolaris-orange', 'bg-orange-50', 'border-green-500', 'bg-green-50', 'border-red-500', 'bg-red-50');
+            });
+            
+            feedback.classList.remove('hidden', 'bg-red-100', 'text-escolaris-redBrick', 'bg-green-100', 'text-emerald-700');
+
+            if (option === 'cyber') {
+                btnElement.classList.add('border-green-500', 'bg-green-50');
+                feedback.classList.add('bg-green-100', 'text-emerald-700');
+                feedback.innerHTML = `<i class="fa-solid fa-circle-check"></i> ¡Excelente elección! Silenciar a un compañero de forma deliberada con el único fin de burlarse de él en entornos virtuales es un claro ejemplo de ciberviolencia y exclusión.`;
+            } else {
+                btnElement.classList.add('border-red-500', 'bg-red-50');
+                feedback.classList.add('bg-red-100', 'text-escolaris-redBrick');
+                if (option === 'fisica') {
+                    feedback.innerHTML = `<i class="fa-solid fa-circle-xmark"></i> Incorrecto. En este caso no existe un contacto o agresión física sobre el cuerpo del compañero. ¡Vuelve a intentarlo!`;
+                } else {
+                    feedback.innerHTML = `<i class="fa-solid fa-circle-xmark"></i> Incorrecto. No es un desacuerdo saludable; es un acto planificado de exclusión digital. ¡Piénsalo mejor e inténtalo de nuevo!`;
+                }
+            }
+        }
+
+        // ================= INTERACTIVIDAD DIAPOSITIVA 8 (JUEGO DEL SEMÁFORO) =================
+        let selectedAction = null;
+        let selectedActionElement = null;
+
+        function selectGameItem(action, element) {
+            selectedAction = action;
+            selectedActionElement = element;
+            
+            // Destacar botón seleccionado
+            document.querySelectorAll('.game-item-btn').forEach(btn => {
+                btn.classList.remove('border-escolaris-orange', 'bg-orange-50');
+            });
+            element.classList.add('border-escolaris-orange', 'bg-orange-50');
+            
+            const feedback = document.getElementById('game-feedback');
+            feedback.innerHTML = `<p class="text-xs font-bold text-escolaris-blueDark">Seleccionado: ${element.textContent}. Ahora toca el color correspondiente en el semáforo.</p>`;
+        }
+
+        function classifyItem(color) {
+            const feedback = document.getElementById('game-feedback');
+            
+            if (!selectedAction) {
+                feedback.innerHTML = `<p class="text-xs font-bold text-escolaris-redBrick"><i class="fa-solid fa-hand-pointer animate-bounce"></i> Primero debes elegir una acción arriba.</p>`;
+                return;
+            }
+
+            let correct = false;
+            let explanation = "";
+
+            if (selectedAction === 'gritar') {
+                if (color === 'amarillo') {
+                    correct = true;
+                    explanation = "🟡 ¡Buen trabajo! Gritar si estás enojado es una alerta de conflicto que puede escalar a violencia si no la regulamos a tiempo.";
+                } else {
+                    explanation = "❌ incorrecto. Gritar por enfado es una conducta reactiva que rompe el diálogo. Lo catalogamos como señal de Alerta (Amarillo).";
+                }
+            } else if (selectedAction === 'dialogar') {
+                if (color === 'verde') {
+                    correct = true;
+                    explanation = "🟢 ¡Perfecto! Conversar respetando los puntos de vista de todos es un pilar fundamental para construir la Paz diaria.";
+                } else {
+                    explanation = "❌ Incorrecto. Conversar de forma civilizada y abierta siempre representa una luz Verde para la convivencia pacífica.";
+                }
+            } else if (selectedAction === 'insultar') {
+                if (color === 'rojo') {
+                    correct = true;
+                    explanation = "🔴 ¡Correcto! Insultar, humillar o colocar apodos denigrantes es violencia verbal y está terminantemente prohibido.";
+                } else {
+                    explanation = "❌ Incorrecto. Colocar apodos hirientes lastima directamente la dignidad de tu compañero, cruzando de inmediato la luz Roja de la violencia.";
+                }
+            } else if (selectedAction === 'empatia') {
+                if (color === 'verde') {
+                    correct = true;
+                    explanation = "🟢 ¡Brillante! Oír de manera empática fomenta la confianza mutua y asegura relaciones saludables en Escolaris.";
+                } else {
+                    explanation = "❌ Incorrecto. Escuchar al otro para comprender sus sentimientos es una valiosa conducta con luz Verde.";
+                }
+            }
+
+            if (correct) {
+                feedback.innerHTML = `<p class="text-xs font-bold text-emerald-600"><i class="fa-solid fa-circle-check"></i> ${explanation}</p>`;
+                if (selectedActionElement) {
+                    selectedActionElement.classList.remove('border-escolaris-orange', 'bg-orange-50');
+                    selectedActionElement.classList.add('bg-emerald-100', 'border-emerald-500', 'text-emerald-800');
+                    selectedActionElement.disabled = true;
+                    selectedActionElement.innerHTML += '  <i class="fa-solid fa-check"></i>';
+                }
+                selectedAction = null;
+                selectedActionElement = null;
+            } else {
+                feedback.innerHTML = `<p class="text-xs font-bold text-escolaris-redBrick"><i class="fa-solid fa-triangle-exclamation"></i> ${explanation} ¡Reinténtalo!</p>`;
+            }
+        }
+
+        // ================= INTERACTIVIDAD DIAPOSITIVA 9 (APLICACIÓN PRÁCTICA) =================
+        function solveScenario(option) {
+            const feedback = document.getElementById('scenario-feedback');
+            
+            // Limpiar botones
+            document.querySelectorAll('.scenario-btn').forEach(btn => {
+                btn.classList.remove('border-emerald-500', 'bg-green-50', 'border-red-500', 'bg-red-50');
+            });
+            
+            if (option === 'B') {
+                feedback.innerHTML = `<div class="text-emerald-700 text-xs sm:text-sm font-bold text-center">
+                    <i class="fa-solid fa-hand-holding-hand text-xl block mb-1"></i>
+                    ¡Excelente decisión de ciudadanía activa! Defender de manera empática al compañero y buscar la oportuna guía de los maestros es la forma en la que un estudiante de Escolaris promueve una cultura de paz.
+                </div>`;
+                event.currentTarget.classList.add('border-emerald-500', 'bg-green-50');
+            } else {
+                feedback.innerHTML = `<div class="text-escolaris-redBrick text-xs sm:text-sm font-bold text-center">
+                    <i class="fa-solid fa-eye-slash text-xl block mb-1"></i>
+                    El silencio o la inacción frente a los abusos que vemos de forma digital o física nos convierte en testigos pasivos que permiten que continúe la violencia. ¡Vuelve a intentarlo!
+                </div>`;
+                event.currentTarget.classList.add('border-red-500', 'bg-red-50');
+            }
+        }
+
+        // ================= INTERACTIVIDAD DIAPOSITIVA 10 (REPASO FINAL) =================
+        let quizAnswers = { 1: null, 2: null, 3: null };
+        let activeQuizStep = 1;
+
+        function answerQuiz(questionNumber, answer, element) {
+            const feedback = document.getElementById('quiz-feedback');
+            
+            // Bloquear clics extra durante feedback
+            const optionsInStep = document.querySelectorAll(`#quiz-q${questionNumber} .quiz-opt-btn`);
+            optionsInStep.forEach(btn => {
+                btn.disabled = true;
+                btn.classList.remove('border-escolaris-orange', 'bg-orange-50');
+            });
+
+            let isCorrect = false;
+            if (questionNumber === 1 && answer === 'A') isCorrect = true;
+            if (questionNumber === 2 && answer === 'B') isCorrect = true;
+            if (questionNumber === 3 && answer === 'B') isCorrect = true;
+
+            if (isCorrect) {
+                element.classList.add('bg-green-100', 'border-green-500', 'text-emerald-800');
+                feedback.className = "text-center text-xs font-bold text-emerald-600 mt-2";
+                feedback.innerHTML = `<i class="fa-solid fa-circle-check"></i> ¡Excelente respuesta correcta!`;
+                quizAnswers[questionNumber] = true;
+            } else {
+                element.classList.add('bg-red-100', 'border-red-500', 'text-escolaris-redBrick');
+                feedback.className = "text-center text-xs font-bold text-escolaris-redBrick mt-2";
+                feedback.innerHTML = `<i class="fa-solid fa-circle-xmark"></i> incorrecto. ¡Aprende de la experiencia e inténtalo de nuevo!`;
+                quizAnswers[questionNumber] = false;
+            }
+
+            // Siguiente paso después de un pequeño retraso pedagógico
+            setTimeout(() => {
+                feedback.innerHTML = "";
+                document.getElementById(`quiz-q${questionNumber}`).classList.add('hidden');
+                
+                activeQuizStep++;
+                if (activeQuizStep <= 3) {
+                    document.getElementById(`quiz-q${activeQuizStep}`).classList.remove('hidden');
+                } else {
+                    // Mostrar resultados del repaso
+                    const score = Object.values(quizAnswers).filter(v => v === true).length;
+                    document.getElementById('quiz-results').classList.remove('hidden');
+                    
+                    const scoreText = document.getElementById('quiz-score-text');
+                    if (score === 3) {
+                        scoreText.innerHTML = `¡Felicidades! Lograste una puntuación perfecta de <span class="text-emerald-600 font-extrabold text-lg">3 / 3</span>. Eres oficialmente un Protector de la Convivencia Escolaris.`;
+                    } else {
+                        scoreText.innerHTML = `Obtuviste <span class="text-escolaris-orange font-bold text-lg">${score} / 3</span> respuestas correctas. ¡No te preocupes! Puedes reintentar las veces que desees para corregir y aprender.`;
+                    }
+                }
+            }, 1800);
+        }
+
+        function resetQuiz() {
+            quizAnswers = { 1: null, 2: null, 3: null };
+            activeQuizStep = 1;
+            
+            // Limpiar y resetear vistas
+            document.getElementById('quiz-results').classList.add('hidden');
+            document.getElementById('quiz-q1').classList.remove('hidden');
+            document.getElementById('quiz-q2').classList.add('hidden');
+            document.getElementById('quiz-q3').classList.add('hidden');
+            document.getElementById('quiz-feedback').innerHTML = "";
+
+            document.querySelectorAll('.quiz-opt-btn').forEach(btn => {
+                btn.disabled = false;
+                btn.className = "quiz-opt-btn w-full p-2.5 text-xs sm:text-sm text-left bg-slate-50 hover:bg-orange-50 rounded-lg border border-gray-200 transition";
+            });
+        }
+
+        // ================= INTERACTIVIDAD DIAPOSITIVA 11 (METACOGNICIÓN) =================
+        function toggleReflection(id) {
+            const element = document.getElementById(`ref-text-${id}`);
+            if (element.classList.contains('hidden')) {
+                element.classList.remove('hidden');
+            } else {
+                element.classList.add('hidden');
+            }
+        }
+
+        // ================= INTERACTIVIDAD DIAPOSITIVA 12 (DIPLOMA) =================
+        function generateDiploma() {
+            const nameInput = document.getElementById('student-name');
+            const diplomaDisplay = document.getElementById('diploma-display');
+            const diplomaName = document.getElementById('diploma-name');
+
+            if (nameInput.value.trim() === "") {
+                nameInput.classList.add('border-red-500', 'animate-shake');
+                setTimeout(() => nameInput.classList.remove('animate-shake'), 500);
+                return;
+            }
+
+            nameInput.classList.remove('border-red-500');
+            diplomaName.textContent = nameInput.value.toUpperCase();
+            diplomaDisplay.classList.remove('hidden');
+        }
+
+        // Ejecutar primer refresco visual
+        window.onload = function() {
+            updateSlideDisplay();
+        };
+    </script>
+</body>
+</html>
